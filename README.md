@@ -1,6 +1,10 @@
-# Earthquake Cluster Explorer
+# God's Eye View: 3D Geospatial Intelligence
 
-A local, descriptive and historical view of **one frozen USGS earthquake snapshot** (events with M4.5+ from 2024-01-01 to 2024-02-01, one query). A reproducible Python analysis assigns DBSCAN groups and grid cells. A 3D globe and an accessible table share one selection and show every source field, including missing ones.
+**Earthquake Cluster Explorer — Historical USGS Analysis and Synthetic 3D Visualization**
+
+A reproducible geospatial visualization project combining historical earthquake clustering, grid-based spatial analysis, an interactive Three.js globe, and a synthetic public demonstration. "God's Eye View" is the portfolio project name; the only implemented application is the Earthquake Cluster Explorer described below. It is retrospective, not real-time, and performs no monitoring, surveillance or intelligence gathering.
+
+The explorer is a local, descriptive and historical view of **one frozen USGS earthquake snapshot** (events with M4.5+ from 2024-01-01 to 2024-02-01, one query). A reproducible Python analysis assigns DBSCAN groups and grid cells. A 3D globe and an accessible table share one selection and show every source field, including missing ones.
 
 [Open the public synthetic demo](https://ryanjbush.github.io/Gods-Eye-View-3D-Geospatial-Intelligence/). The public demo uses invented fixture points, not real earthquakes.
 
