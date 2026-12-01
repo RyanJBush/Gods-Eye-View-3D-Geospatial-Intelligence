@@ -1,0 +1,18 @@
+{
+  "filename": "usgs-2024-01_m4.5.geojson",
+  "query": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01T00%3A00%3A00&endtime=2024-02-01T00%3A00%3A00&minmagnitude=4.5&eventtype=earthquake&orderby=time-asc",
+  "bytes": 442192,
+  "events": 623,
+  "raw_sha256": "317e64198ba71405719e2ac0e177e18bb79c92b0ecc07c43a26a471ce083edfe",
+  "acquisition": {
+    "acquired_approx_utc": "2026-11-15T06:03Z to 06:04Z",
+    "evidence": "Audit-only Invoke-WebRequest; fetch completion time was not separately logged. Filesystem creation 06:03:54.017 and modification 06:03:54.060 UTC on 2026-11-15 are filesystem evidence, not proof of exact retrieval time. USGS metadata.generated is kept separately in the usgs_api block.",
+    "method": "single one-time custom-catalog query, not a live poll; never re-fetched",
+    "raw_response_retained_unmodified": true
+  },
+  "artifact_sha256": {
+    "events.json": "0e28aa140d45c645f6fb0a945ba250d0576f24dfc8dca423fabb17ab532cc008",
+    "analysis.json": "de100db4c7eddbdba13717a27ab06f7542d809f90b1e738dbafd7fac35b4cc70",
+    "evaluation.json": "a6b73f739013423185a933cbe2dd76fd02a7c39be3811f16d36370349f43d7e3"
+  }
+}
