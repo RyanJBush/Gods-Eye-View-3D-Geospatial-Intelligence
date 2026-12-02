@@ -55,14 +55,20 @@ Then open http://127.0.0.1:4173. The page shows a "Synthetic fixture data" banne
 
 On the prepared Windows installation, double-click **Launch Explorer.pyw** (or the desktop shortcut). It starts the local viewer without opening a terminal. The shortcut depends on this project folder, Python and Node remaining installed on this computer.
 
-Place the raw response at `data/raw/usgs-2024-01_m4.5.geojson` with its hash in `data/raw/usgs-2024-01_m4.5.geojson.sha256` and acquisition notes in `data/raw/provenance.local.json`.
+The original ComCat response contained 623 records and 442,192 bytes. Its approximate acquisition time was November 15, 2026, 06:03–06:04 UTC. The [historical pin](docs/historical-pin.json) records the original FDSN query, source SHA-256, acquisition notes and three expected artifact hashes.
 
-The original candidate came from this [USGS FDSN query](https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01T00%3A00%3A00&endtime=2024-02-01T00%3A00%3A00&minmagnitude=4.5&eventtype=earthquake&orderby=time-asc). It was retrieved approximately 2026-11-15 06:03–06:04 UTC: 623 records, 442,192 bytes, SHA-256 `317e64198ba71405719e2ac0e177e18bb79c92b0ecc07c43a26a471ce083edfe`. Both query endpoints are inclusive. Because the catalog is revised, downloading the URL again may produce different data or bytes; an exact reproduction requires the original verified bytes, which are not distributed in this repository. To run the pipeline:
+If you have the original GeoJSON, install it into the local data directory and reproduce the outputs:
 
 ```bash
+python scripts/historical_snapshot.py --source /path/to/usgs-2024-01_m4.5.geojson
 python -m quakeexplorer real
+python scripts/historical_snapshot.py --verify-output
 cd web && npm run local
 ```
+
+To try the public source, use `python scripts/historical_snapshot.py --fetch` in place of `--source`. Both acquisition modes require the original byte count and hash before installing the snapshot and its local sidecars. A repeat request at 20:38 UTC on November 30, 2026 returned the same 623 event IDs in order but a different SHA-256 (`4b4613d51ce79a0023f391ecc6ec0f1847ca60b5f8b0badde4bda7c455c3d299`). The response generation time changed, and one record's update time, felt count and significance changed. The current query alone could therefore not reproduce the original analysis byte for byte.
+
+The preferred network is US for 616 events, AK for five and PR for two. The separate source lists also include USAUTO, PT and AT. [Alaska Earthquake Center citation guidance](https://earthquake.alaska.edu/data_citation_guidelines) and the [Puerto Rico Seismic Network catalog](https://redsismica.uprm.edu/english/seismicity/catalogues/general_catalogue.php) describe attribution and access. USGS distinguishes its own government works from third-party contributions, and the ANSS policy describes access and source attribution. I could not establish permission to mirror this exact multi-network file from those terms. The public repository distributes the query and checksums; exact historical reproduction requires a matching local copy. [USGS data licensing](https://www.usgs.gov/data-management/data-licensing) · [ANSS data and products policy](https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/atoms/files/ANSS_Data_Products_Policy1.pdf)
 
 Then open http://127.0.0.1:5174/?data=local. `real` validates in strict mode (any rejected record fails with no partial output), checks the recorded SHA-256, builds twice and compares bytes, and writes `data/derived/` and `reports/local/evaluation.md`. It never re-fetches and copies nothing into `web/`. The viewer additionally refuses to join `events.json` to an analysis unless the SHA-256 of the loaded `events.json` bytes equals the `events_sha256` recorded in `analysis.json`. `?data=local` against a built bundle (`npm run preview`) finds nothing, by design.
 
